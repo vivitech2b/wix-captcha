@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vérification LinuxEdu</title>
+    <style>
+        body {
+            margin: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            background-color: #2c3e50; /* Un bleu sombre typé Linux */
+            font-family: 'Segoe UI', Arial, sans-serif;
+            color: white;
+        }
+        .card {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+            text-align: center;
+            color: #333;
+            width: 100%;
+            max-width: 400px;
+        }
+        h1 { margin-top: 0; color: #2c3e50; }
+        .mtcaptcha-container { margin: 20px 0; }
+    </style>
+
+    <script type="text/javascript">
+        var mtcaptchaConfig = {
+            "sitekey": "MTPublic-JcFAqlKRh", // REMPLACE ICI
+            "autoClick": true,
+            "render": "always",
+            "callback": "onSuccess"
+        };
+        (function(){
+            var mtc = document.createElement('script');
+            mtc.type = 'text/javascript'; mtc.async = true;
+            mtc.src = 'https://service.mtcaptcha.com/mtcv1/client/mtcaptcha.min.js';
+            var s = document.getElementsByTagName('script')[0];
+            s.parentNode.insertBefore(mtc, s);
+        })();
+    </script>
+</head>
+<body>
+
+    <div class="card">
+        <h1>LinuxEdu</h1>
+        <p>Vérification de sécurité requise</p>
+        
+        <div id="mtcaptcha-container" class="mtcaptcha-container"></div>
+        
+        <p style="font-size: 0.8em; color: #888;">Patientez après la validation...</p>
+    </div>
+
+    <script>
+        function onSuccess(validatedToken) {
+            if(validatedToken) {
+                // Redirection vers ton site Wix
+                setTimeout(function() {
+                    window.location.replace("https://victorrb383.wixsite.com/linuxedu/accueil");
+                }, 1000);
+            }
+        }
+    </script>
+
+</body>
+</html>
